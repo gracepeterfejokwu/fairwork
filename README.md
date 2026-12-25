@@ -99,3 +99,10 @@ This is a hackathon MVP and has not been audited.
 FAIRWORK aims to make freelance payments more transparent, accountable, and accessible by using Stellar's fast and low-cost blockchain infrastructure.
 
 **Built for Stellar Hacks: Full Orbit 2026.**
+## Live Demo
+
+[Open the FAIRWORK Dashboard](https://obscure-palm-tree-gx45v4gwpgvj3wwv5-5173.app.github.dev/)
+
+## Dashboard Preview
+
+![FAIRWORK Dashboard](frontend/public/fairwork-dashboard.png)
