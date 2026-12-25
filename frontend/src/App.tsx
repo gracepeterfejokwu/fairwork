@@ -13,7 +13,6 @@ import {
   LockKeyhole,
   Plus,
   ShieldCheck,
-  Wallet,
 } from "lucide-react";
 import { getAgreement } from "./stellar";
 
@@ -31,6 +30,13 @@ function shortAddress(value: unknown) {
   const address = String(value ?? "");
   if (address.length < 12) return address || "Unavailable";
   return `${address.slice(0, 4)}...${address.slice(-4)}`;
+}
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
 }
 
 function App() {
@@ -81,6 +87,29 @@ function App() {
 
   const completedSteps = steps.filter((step) => step.done).length;
 
+  const activity = [
+    {
+      title: "Payment released",
+      detail: "10 XLM transferred to freelancer",
+      hash: "adb2aebbf3e77ebfd91771fb21287ac9a5757cd52fa518b4935cc6a01eee5808",
+    },
+    {
+      title: "Work submitted",
+      detail: "Freelancer submitted work evidence",
+      hash: "12c390fa87b67dbe97fe09f1cb12ad3272ebd5dd491ae3f28b4a246b7c8bd716",
+    },
+    {
+      title: "Escrow funded",
+      detail: "10 XLM deposited into smart contract",
+      hash: "979b2a9cca869577375885428ed47001131ac9d1ace27398f436490d31e62f7a",
+    },
+    {
+      title: "Agreement created",
+      detail: "Freelance agreement recorded on-chain",
+      hash: "41c52deffa87398e945c9f9fded3f4c21a35d3872ffde079ea423df925a04d4d",
+    },
+  ];
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -96,13 +125,36 @@ function App() {
         <div className="workspace-label">WORKSPACE</div>
 
         <nav className="side-nav">
-          <a className="nav-link active" href="#">
+          <a
+            className="nav-link active"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
             <LayoutDashboard size={18} /> Dashboard
           </a>
-          <a className="nav-link" href="#agreement">
+
+          <a
+            className="nav-link"
+            href="#agreement"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("agreement");
+            }}
+          >
             <BriefcaseBusiness size={18} /> Agreements
           </a>
-          <a className="nav-link" href="#activity">
+
+          <a
+            className="nav-link"
+            href="#activity"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("activity");
+            }}
+          >
             <Clock3 size={18} /> Activity
           </a>
         </nav>
@@ -356,31 +408,38 @@ function App() {
             </>
           )}
 
-          <section className="bottom-grid" id="activity">
-            <div className="info-card">
-              <div className="info-icon">
-                <Wallet size={20} />
-              </div>
+          <section className="activity-section" id="activity">
+            <div className="section-heading">
               <div>
-                <h3>Your funds, your control.</h3>
-                <p>
-                  Payments are held by a Soroban smart contract and released
-                  according to the agreement workflow.
-                </p>
+                <h2>Recent Activity</h2>
+                <p>Verified transactions on Stellar Testnet.</p>
               </div>
+              <span className="text-button">4 recorded events</span>
             </div>
 
-            <div className="info-card">
-              <div className="info-icon green">
-                <ShieldCheck size={20} />
-              </div>
-              <div>
-                <h3>Transparent by design.</h3>
-                <p>
-                  Every important escrow action is recorded on the Stellar
-                  blockchain and can be independently verified.
-                </p>
-              </div>
+            <div className="agreement-card activity-card">
+              {activity.map((event) => (
+                <div className="activity-item" key={event.hash}>
+                  <div className="activity-icon">
+                    <Check size={17} />
+                  </div>
+
+                  <div className="activity-info">
+                    <strong>{event.title}</strong>
+                    <p>{event.detail}</p>
+                    <small>Completed · Stellar Testnet</small>
+                  </div>
+
+                  <a
+                    href={`https://stellar.expert/explorer/testnet/tx/${event.hash}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="activity-link"
+                  >
+                    View transaction <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              ))}
             </div>
           </section>
 
